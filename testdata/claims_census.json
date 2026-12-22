@@ -1,0 +1,795 @@
+{
+ "_": "The claims census's map (A2 §10.3). Every claim a certificate or a statement makes is a walk step (W…/S…) or a named limit (L…) of A2 §10.1. The open package's registry-as-adversary sweep applies each member's mutation and requires the verdict this map states; the registry's own harness derives the populations from its specification and requires this map to cover them exactly. `walk_build_complete` is set true once every step is built; from then a row still marked pending fails the census.",
+ "certificate_clauses": {
+  "BR-GC-04(a)": {
+   "by": "W7 (a): the hour's READ EXPORT heads' signed leaves sum to at least the volume; a marked interval needs its operator's clearing before the ISSUED",
+   "kind": "step"
+  },
+  "BR-GC-04(b)": {
+   "by": "the quality verdict is the registry's judgement over operator-signed data; W3 proves the data",
+   "kind": "limit",
+   "limit": "L8"
+  },
+  "BR-GC-04(c)": {
+   "by": "W12",
+   "kind": "step"
+  },
+  "BR-GC-04(d)": {
+   "by": "no ledger event; counsel first (#58, #69)",
+   "kind": "limit",
+   "limit": "L6"
+  },
+  "BR-GC-04(e)": {
+   "by": "W17: the facility's term in force at the hour, its EXCLUSIVITY_ACCEPTED anchored before the ISSUED; an end anchored later reaching back is a disclosure",
+   "kind": "step"
+  },
+  "BR-GC-04(f)": {
+   "by": "W6 (f)",
+   "kind": "step"
+  },
+  "BR-GC-04(g)": {
+   "by": "W2 + W5 + W6",
+   "kind": "step"
+  },
+  "BR-GC-04(h)": {
+   "by": "W6 (h): the echoed meter_position is not SUBMETER_GROSS",
+   "kind": "step"
+  },
+  "BR-GC-04(i)": {
+   "by": "W7 (i) over the point's devices found by the echo (horizon P7)",
+   "kind": "step"
+  },
+  "BR-GC-04(j)": {
+   "by": "W13: the point's own meter's signed leaves for the hour, covering it and anchored before the ISSUED, sum to zero",
+   "kind": "step"
+  },
+  "BR-GC-04(k)": {
+   "by": "eligibility is private by law",
+   "kind": "limit",
+   "limit": "L7"
+  }
+ },
+ "certificate_kinds": {
+  "ordinary (PUBLIC_GRID/PRIVATE_GRID)": {
+   "by": "W1–W10, W12, W14, W15",
+   "kind": "step"
+  },
+  "replacement (reissued_from_gc_batch_id set)": {
+   "by": "+ W16",
+   "kind": "step"
+  },
+  "self-consumed (dissemination_level SELF_CONSUMED, BR-GC-14a)": {
+   "by": "+ W13, and W7 (a) against the array's own meter; a retirement against the site's load is bounded per statement: its claim in each hour at most the site's signed import plus the SELF_CONSUMED issued there (S10); other statements are not visible (L9); a storage certificate's level is its battery's, derived at W6 from the battery's topology (behind the meter only), and W13 holds it to the point meter's signed zero export for the discharge hour",
+   "kind": "step"
+  },
+  "storage (is_storage_gc)": {
+   "by": "W11.1–W11.8 in place of W3 and W7; W6 for the battery, its dissemination level derived from the battery's topology, and W13 for a SELF_CONSUMED one; W12 for the battery; W15",
+   "kind": "step"
+  },
+  "supplement (correction_id set)": {
+   "by": "+ W9 and W15's correction extension; W3 and W7 (a) hold its hour's leaves to their signer and root",
+   "kind": "step"
+  }
+ },
+ "certificate_members": {
+  "commissioning_date": {
+   "by": "W6: the UTC date of DEVICE_REGISTERED.commissioned_at",
+   "kind": "step",
+   "mutation": {
+    "commissioning_date": "2025-11-16"
+   }
+  },
+  "configuration_tag": {
+   "by": "a scheme constant no anchored rule set or trust root states (A1 chk_gc_config_tag); the registry's statement, bound by the pre-image",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "configuration_tag": "CONFIG_2"
+   }
+  },
+  "conversion_tag": {
+   "by": "the registry's statement of conversion, bound by the pre-image; nothing public states it",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "conversion_tag": "HEAT"
+   }
+  },
+  "correction_id": {
+   "by": "W9: a supplement names the Topic D METER_CORRECTION whose nonce is uuidv5(D|METER_CORRECTION|correction_id), side PRODUCTION, UPWARD, its own meter, the hour inside its span, its evidence anchored; W15: issued after that correction's anchor",
+   "kind": "step",
+   "mutation": {
+    "correction_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "country_code": {
+   "by": "W4 + W6: the gc_id's country segment, and the facility's FACILITY_REGISTERED.country_code",
+   "kind": "step",
+   "mutation": {
+    "country_code": "SA"
+   }
+  },
+  "device_capacity_w": {
+   "by": "W6: equals DEVICE_REGISTERED.capacity_w",
+   "kind": "step",
+   "mutation": {
+    "device_capacity_w": 1000001
+   }
+  },
+  "device_id": {
+   "by": "W6: the DEVICE_REGISTERED the file points at has nonce uuidv5(D|DEVICE_REGISTERED|device_id), and its device_id is the gc_id's meter",
+   "kind": "step",
+   "mutation": {
+    "device_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "device_name": {
+   "by": "the registrant's label: not on DEVICE_REGISTERED and not in any public message; bound by the certificate's own pre-image only",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "device_name": "Helwan Rooftop Array 2"
+   }
+  },
+  "dissemination_level": {
+   "by": "W6: derived from the echoed topology (A1's derivation table), a storage certificate's from its battery's; W13 for SELF_CONSUMED",
+   "kind": "step",
+   "mutation": {
+    "dissemination_level": "PRIVATE_GRID"
+   }
+  },
+  "emission_factor": {
+   "by": "on ACTUAL_* the producer's figure; on the grid rung W14 holds it to the anchored Topic D factor in force at the production hour (the fixture is ACTUAL_D41)",
+   "kind": "limit",
+   "limit": "L10",
+   "mutation": {
+    "emission_factor": "0.0001"
+   }
+  },
+  "emission_factor_method": {
+   "by": "W14: the rung named; on GRID_DEFAULT or ALT_DEFAULT the figure, rung and source are the anchored Topic D factor in force at the ISSUED's consensus (or the one its successor replaced just before, A2 §10)",
+   "kind": "step",
+   "mutation": {
+    "emission_factor_method": "GRID_DEFAULT"
+   }
+  },
+  "emission_factor_source": {
+   "by": "on ACTUAL_* the producer's text; on the grid rung W14 holds it to the Topic D factor's source",
+   "kind": "limit",
+   "limit": "L10",
+   "mutation": {
+    "emission_factor_source": "operator fuel records 2026-08"
+   }
+  },
+  "emission_factor_tco2_mwh": {
+   "by": "as emission_factor",
+   "kind": "limit",
+   "limit": "L10",
+   "mutation": {
+    "emission_factor_tco2_mwh": "0.000100"
+   }
+  },
+  "energy_carrier": {
+   "by": "a scheme constant (ELECTRICITY under Config-1) no public source states; the registry's statement",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "energy_carrier": "HYDROGEN"
+   }
+  },
+  "energy_source": {
+   "by": "W4: the gc_id's fifth segment; a coherent forgery that changes the gc_id too leaves the signed approval's leaf set (W8)",
+   "kind": "step",
+   "mutation": {
+    "energy_source": "WIND"
+   }
+  },
+  "entity_id": {
+   "by": "the registry's row key for the owner, which no public message carries; the owner's code is proved by the ISSUED echo and DEVICE_REGISTERED (W1, W6)",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "entity_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "expires_at": {
+   "by": "W5: production_hour + the covering rule set's expiry_months, clamped",
+   "kind": "step",
+   "mutation": {
+    "expires_at": "2027-08-01T10:00:00Z"
+   }
+  },
+  "facility_id": {
+   "by": "W6: the FACILITY_REGISTERED of the device's facility has nonce uuidv5(D|FACILITY_REGISTERED|facility_id)",
+   "kind": "step",
+   "mutation": {
+    "facility_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "gc_id": {
+   "by": "W1 + W4 + W8: the ISSUED names it, its segments match the pre-image and the device's registration, and it is a leaf of the signed root",
+   "kind": "step",
+   "mutation": {
+    "gc_id": "EG-0001-F01-M01-SOLAR-20260701T13-B01"
+   }
+  },
+  "government_support_scheme": {
+   "by": "the registrant's support declaration: not on DEVICE_REGISTERED; bound by the pre-image only",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "government_support_scheme": "EG-FIT-2014"
+   }
+  },
+  "government_support_type": {
+   "by": "as government_support_scheme",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "government_support_type": "FEED_IN_TARIFF"
+   }
+  },
+  "grid_zone_code": {
+   "by": "W6: equals DEVICE_REGISTERED.grid_zone_code",
+   "kind": "step",
+   "mutation": {
+    "grid_zone_code": "EG-SINAI"
+   }
+  },
+  "is_storage_gc": {
+   "by": "W6 (f): false only for a device DEVICE_REGISTERED does not register as STORAGE; true requires W11's walk",
+   "kind": "step",
+   "mutation": {
+    "is_storage_gc": true
+   }
+  },
+  "issue_date": {
+   "by": "W15: the UTC date of the ISSUED consensus",
+   "kind": "step",
+   "mutation": {
+    "issue_date": "2026-07-02"
+   }
+  },
+  "issuing_body_id": {
+   "by": "W5: the account_id of EG-ERA's anchored ACCOUNT_REGISTERED (the account the trust root's era_account is)",
+   "kind": "step",
+   "mutation": {
+    "issuing_body_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "location_lat": {
+   "by": "W6: equals DEVICE_REGISTERED.location_lat",
+   "kind": "step",
+   "mutation": {
+    "location_lat": "29.849720"
+   }
+  },
+  "location_lng": {
+   "by": "W6: equals DEVICE_REGISTERED.location_lng",
+   "kind": "step",
+   "mutation": {
+    "location_lng": "31.334167"
+   }
+  },
+  "matching_resolution": {
+   "by": "W2 + W5: production_interval_end is one interval of it after production_hour, and it is the covering rule set's matching_resolution",
+   "kind": "step",
+   "mutation": {
+    "matching_resolution": "monthly"
+   }
+  },
+  "policy_version_id": {
+   "by": "W5: the covering POLICY_VERSION's nonce is uuidv5(D|POLICY_VERSION|policy_version_id)",
+   "kind": "step",
+   "mutation": {
+    "policy_version_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "production_gross_net": {
+   "by": "W6: derived from the echoed meter_position (SUBMETER_GROSS gives GROSS)",
+   "kind": "step",
+   "mutation": {
+    "production_gross_net": "GROSS"
+   }
+  },
+  "production_hour": {
+   "by": "W4: the gc_id's hour segment, the hour of its source readings, and the hour inside each source batch's signed period; which hour of a batch measured the energy is W7 (a)'s leaf",
+   "kind": "step",
+   "mutation": {
+    "expires_at": "2027-07-03T10:00:00Z",
+    "production_hour": "2026-07-03T10:00:00Z",
+    "production_interval_end": "2026-07-03T11:00:00Z"
+   }
+  },
+  "production_interval_end": {
+   "by": "W2: production_hour + the resolution's interval",
+   "kind": "step",
+   "mutation": {
+    "production_interval_end": "2026-07-01T12:00:00Z"
+   }
+  },
+  "reissued_from_gc_batch_id": {
+   "by": "W16: the predecessor's revocation-order pre-image, carried, re-hashes to its Topic R REVOCATION_ORDER and names this gc_batch_id; the order precedes this ISSUED; a file without it is INCOMPLETE",
+   "kind": "step",
+   "mutation": {
+    "reissued_from_gc_batch_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "rules_engine_build": {
+   "by": "W5: rules_hash recomputes from the rule set and this build",
+   "kind": "step",
+   "mutation": {
+    "rules_engine_build": "f7c3a1b0d94f2c5e8a6b7d0c1f3e5a9b8d7c6e4f"
+   }
+  },
+  "rules_hash": {
+   "by": "W5: recomputes from the covering rule set",
+   "kind": "step",
+   "mutation": {
+    "rules_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "scheme_id": {
+   "by": "the scheme's row key: no public message states it (the rule set and the trust root name the scheme by its code), so it is bound by the pre-image's hash only",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "scheme_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "scheme_protocol_version": {
+   "by": "a scheme constant no anchored rule set or trust root states; the registry's statement",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "scheme_protocol_version": "CARBONI-SP-1.1 (EnergyTag V2)"
+   }
+  },
+  "serial_end": {
+   "by": "the registry's serial numbering (shifted with serial_start it carries no claim); volume = end − start + 1 is held by W2 and every cited range by S6b",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "serial_end": 8501,
+    "serial_start": 2
+   }
+  },
+  "serial_start": {
+   "by": "as serial_end",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "serial_end": 8501,
+    "serial_start": 2
+   }
+  },
+  "source_reading_from": {
+   "by": "W4: names the gc_id's meter and an export interval inside the production hour; that it is a reading of the source batch is W3's",
+   "kind": "step",
+   "mutation": {
+    "source_reading_from": "EG-0001-F01-M02@2026-07-01T10:00Z/EXP"
+   }
+  },
+  "source_reading_to": {
+   "by": "W4: as source_reading_from",
+   "kind": "step",
+   "mutation": {
+    "source_reading_to": "EG-0001-F01-M02@2026-07-01T10:00Z/EXP"
+   }
+  },
+  "source_topic_a_seqs": {
+   "by": "W3 and W15: each sequence is a READ EXPORT head of the certificate's meter, signed by the operator its DEVICE_REGISTERED names (W3), the latest anchored no later than issue_date's day (W15)",
+   "kind": "step",
+   "mutation": {
+    "source_topic_a_seqs": "+1"
+   }
+  },
+  "storage_tag_ref": {
+   "by": "W11.1: names the SDR_ALLOCATED's sdr_id; set on an ordinary certificate it requires W11's walk",
+   "kind": "step",
+   "mutation": {
+    "storage_tag_ref": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+   }
+  },
+  "sv": {
+   "by": "W2: the current sv only",
+   "kind": "step",
+   "mutation": {
+    "sv": 3
+   }
+  },
+  "technology": {
+   "by": "W6: equals DEVICE_REGISTERED.technology",
+   "kind": "step",
+   "mutation": {
+    "technology": "WIND_ONSHORE"
+   }
+  },
+  "volume_wh": {
+   "by": "W7 (a): the hour's READ EXPORT heads' operator-signed leaves sum to at least it (measured ≥ issued; an under-claim is not a defect)",
+   "kind": "step",
+   "mutation": {
+    "volume_wh": "measured+1"
+   }
+  }
+ },
+ "statement_members": {
+  "beneficiary_name": {
+   "by": "the consumer's declaration, bound by statement_hash only",
+   "kind": "limit",
+   "limit": "L14",
+   "mutation": {
+    "beneficiary_name": "Other Beneficiary S.A.E."
+   }
+  },
+  "cancellation_purpose": {
+   "by": "the consumer's declared use, bound by statement_hash only",
+   "kind": "limit",
+   "limit": "L14",
+   "mutation": {
+    "cancellation_purpose": "VOLUNTARY"
+   }
+  },
+  "cancelled_serials": {
+   "by": "S6 + S6c + S6b: each range's wh is its serial count, the ranges sum to total_cancelled_wh and lie in their certificate's serials and hour, each is a CANCELLED naming the statement, and the consumer held it at its cancellation by form (C)",
+   "kind": "step",
+   "mutation": {
+    "cancelled_serials[0].serial_end": 8499,
+    "cancelled_serials[0].wh": 8499
+   }
+  },
+  "claim_scope": {
+   "by": "the scheme's claim scope; nothing public states it",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "claim_scope": "PARTIAL"
+   }
+  },
+  "claim_verifier": {
+   "by": "its members",
+   "kind": "object"
+  },
+  "claim_verifier.account_id": {
+   "by": "S11: an appointment of it anchored before the statement's Topic C consensus, in force at issued_at (its term ending at valid_until, a successor's valid_from or an anchored end), its purposes including the statement's; none anchored by then FAILs",
+   "kind": "step",
+   "mutation": {
+    "claim_verifier.account_id": "EG-0099"
+   }
+  },
+  "claim_verifier.basis": {
+   "by": "S11: the roster row's basis",
+   "kind": "step",
+   "mutation": {
+    "claim_verifier.basis": "ISO_IEC_17065"
+   }
+  },
+  "claim_verifier.name": {
+   "by": "a legal name; nothing public states it",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "claim_verifier.name": "Other Verifier"
+   }
+  },
+  "compensates": {
+   "by": "S8: the original's Topic C anchor carries its statement_hash, the METER_CORRECTION at correction_topic_d_seq is the consumption correction it names, a CORRECTION_COMPENSATED names both, over_claimed_wh recomputes; the changed hours' leaves are the verification record's (W6)",
+   "kind": "step",
+   "mutation": {
+    "compensates": {
+     "correction_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+     "correction_topic_d_seq": 1,
+     "over_claimed_wh": 1,
+     "statement_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "statement_id": "STMT-EG-0002-20260701-0001"
+    }
+   }
+  },
+  "consumer_account_id": {
+   "by": "S5 + S6b: the consumer's attestation verifies under this account's Topic D key, and it holds every cited range at its CANCELLED",
+   "kind": "step",
+   "mutation": {
+    "consumer_account_id": "EG-0003"
+   }
+  },
+  "consumption_evidence": {
+   "by": "its members",
+   "kind": "object"
+  },
+  "consumption_evidence.consumer_attestation_sig": {
+   "by": "S5",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "consumption_evidence.consumer_attestation_sig": "ed25519:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "consumption_evidence.consumption_meter_independent_of_consumer": {
+   "by": "S5 binds it; S10 holds `true` to A3 §6.1's first limb (the reader is not the consumer). The roster's limb is L16",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.consumption_meter_independent_of_consumer": false
+   }
+  },
+  "consumption_evidence.consumption_meter_position": {
+   "by": "S5 + S10: the echo's meter_position",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.consumption_meter_position": "SUBMETER_NET"
+   }
+  },
+  "consumption_evidence.consumption_meter_read_by": {
+   "by": "S5 + S10: DEVICE_REGISTERED.operator_account of the consumption device",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.consumption_meter_read_by": "OP-EG-0008"
+   }
+  },
+  "consumption_evidence.reporting_period_end": {
+   "by": "S5: the evidence names the document's own period end, under the consumer's attestation (A3 §6.1)",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.reporting_period_end": "2026-07-01T12:00:00Z"
+   }
+  },
+  "consumption_evidence.reporting_period_start": {
+   "by": "S5: the evidence names the document's own period start, under the consumer's attestation (A3 §6.1)",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.reporting_period_start": "2026-07-01T09:00:00Z"
+   }
+  },
+  "consumption_evidence.statement_id": {
+   "by": "S5: the evidence names the statement the consumer attested, the document's own id (A3 §6.1)",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.statement_id": "STMT-EG-0002-20260701-0099"
+   }
+  },
+  "consumption_evidence.device_id": {
+   "by": "S5 + S10: under the consumer's attestation; its DEVICE_REGISTERED names the consumer as owner",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.device_id": "EG-0002-F01-M02"
+   }
+  },
+  "consumption_evidence.meter_quality_attestation_ref": {
+   "by": "S5 binds the reference; what it references is not on the ledger (L14)",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.meter_quality_attestation_ref": "measurement-audit:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+   }
+  },
+  "consumption_evidence.reading_batch_refs": {
+   "by": "S10: the consumer meter's Topic A batches, by its DEVICE_REGISTERED meter; that its operator signed each one is W3's under the operator-signed head (A2 §3.1)",
+   "kind": "step",
+   "mutation": {
+    "consumption_evidence.reading_batch_refs": [
+     "topicA:seq:118843"
+    ]
+   }
+  },
+  "hcs_anchor": {
+   "by": "its members",
+   "kind": "object"
+  },
+  "hcs_anchor.consensus_timestamp": {
+   "by": "S2",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "hcs_anchor.consensus_timestamp": "1783072815.000000000"
+   }
+  },
+  "hcs_anchor.network": {
+   "by": "S2: the trust root's network",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "hcs_anchor.network": "mainnet"
+   }
+  },
+  "hcs_anchor.seq": {
+   "by": "S2",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "hcs_anchor.seq": "+1"
+   }
+  },
+  "hcs_anchor.topic": {
+   "by": "S2",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "hcs_anchor.topic": "B"
+   }
+  },
+  "hcs_anchor.topic_id": {
+   "by": "S2",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "hcs_anchor.topic_id": "0.0.99"
+   }
+  },
+  "issued_at": {
+   "by": "S2: at or before the Topic C consensus (its lower bound is the registry's record, as cancelled_at's, L12)",
+   "kind": "step",
+   "mutation": {
+    "issued_at": "2027-01-01T00:00:00Z"
+   }
+  },
+  "issuer": {
+   "by": "its members",
+   "kind": "object"
+  },
+  "issuer.did": {
+   "by": "S3: the trust root's issuer_did, whose key signs",
+   "kind": "step",
+   "mutation": {
+    "issuer.did": "did:hedera:testnet:z6MkOther_0.0.15"
+   }
+  },
+  "issuer.issuing_body": {
+   "by": "a legal name; nothing public states it",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "issuer.issuing_body": "EgyptERA2"
+   }
+  },
+  "issuer.operator": {
+   "by": "a legal name; nothing public states it",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "issuer.operator": "Carboni2"
+   }
+  },
+  "issuer_sig": {
+   "by": "S3",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "issuer_sig": "ed25519:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=="
+   }
+  },
+  "match_pct": {
+   "by": "S4: recomputes as 100 × Σ min(cancelled, consumption) / total_consumption_wh",
+   "kind": "step",
+   "mutation": {
+    "match_pct": "98.85"
+   }
+  },
+  "matcher": {
+   "by": "its members",
+   "kind": "object"
+  },
+  "matcher.account_id": {
+   "by": "the registry's own code, stated by the registry",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "matcher.account_id": "EG-PLATFORM2"
+   }
+  },
+  "matcher.name": {
+   "by": "a legal name; nothing public states it",
+   "kind": "limit",
+   "limit": "L13",
+   "mutation": {
+    "matcher.name": "Carboni Registry 2"
+   }
+  },
+  "matching_framework": {
+   "by": "its members",
+   "kind": "object"
+  },
+  "matching_framework.attributes": {
+   "by": "S6c: each cited certificate's ISSUED is of the framework's technology; an attribute only a pre-image states needs the verification record",
+   "kind": "step",
+   "mutation": {
+    "matching_framework.attributes.technology": "WIND_ONSHORE"
+   }
+  },
+  "matching_framework.geographic": {
+   "by": "S6c: each cited certificate's ISSUED is of the framework's zone",
+   "kind": "step",
+   "mutation": {
+    "matching_framework.geographic": "EG-SINAI"
+   }
+  },
+  "matching_framework.geographic_granularity": {
+   "by": "the scheme's label for the zone's granularity; nothing public states it",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "matching_framework.geographic_granularity": "Country Level"
+   }
+  },
+  "matching_framework.temporal": {
+   "by": "S4: the one temporal resolution, and per_hour_match's granularity",
+   "kind": "step",
+   "mutation": {
+    "matching_framework.temporal": "monthly"
+   }
+  },
+  "per_hour_match": {
+   "by": "S4 + S6c + S10: one row per hour of the period summing to the totals, each hour's cancelled Wh made of certificates of that hour, each hour's consumption at most the consumer meter's signed leaves (S10)",
+   "kind": "step",
+   "mutation": {
+    "per_hour_match[0].consumption_wh": 8700
+   }
+  },
+  "ppa": {
+   "by": "the consumer's contract declaration, bound by statement_hash only",
+   "kind": "limit",
+   "limit": "L14",
+   "mutation": {
+    "ppa": {
+     "contract_ref": "PPA-1"
+    }
+   }
+  },
+  "reporting_period_end": {
+   "by": "S4: per_hour_match covers exactly the period; S10's batches lie inside it",
+   "kind": "step",
+   "mutation": {
+    "reporting_period_end": "2026-07-01T12:00:00Z"
+   }
+  },
+  "reporting_period_start": {
+   "by": "S4: per_hour_match covers exactly the period; S10's batches lie inside it",
+   "kind": "step",
+   "mutation": {
+    "reporting_period_start": "2026-07-01T09:00:00Z"
+   }
+  },
+  "scheme_id": {
+   "by": "S1: the trust root's scheme_id",
+   "kind": "step",
+   "mutation": {
+    "scheme_id": "CARBONI-EG-C2"
+   }
+  },
+  "scheme_protocol_version": {
+   "by": "a scheme constant nothing public states",
+   "kind": "limit",
+   "limit": "L11",
+   "mutation": {
+    "scheme_protocol_version": "CARBONI-SP-1.1 (EnergyTag V2)"
+   }
+  },
+  "statement_hash": {
+   "by": "S1",
+   "kind": "step",
+   "mode": "file",
+   "mutation": {
+    "statement_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+   }
+  },
+  "statement_id": {
+   "by": "S5: the consumer's attestation names it inside the signed evidence, so the document's id is the one the consumer attested (A3 §6.1); which id the registry allocated is its own",
+   "kind": "step",
+   "mutation": {
+    "statement_id": "STMT-EG-0002-20260701-0009"
+   }
+  },
+  "total_cancelled_wh": {
+   "by": "S4 + S6: the sum of per_hour_match's cancelled Wh and of the cited ranges",
+   "kind": "step",
+   "mutation": {
+    "total_cancelled_wh": 8501
+   }
+  },
+  "total_consumption_wh": {
+   "by": "S4: the sum of per_hour_match's consumption, each hour of which S10 bounds by the consumer meter's signed leaves",
+   "kind": "step",
+   "mutation": {
+    "total_consumption_wh": 8601
+   }
+  }
+ },
+ "walk_build_complete": false
+}

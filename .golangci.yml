@@ -1,0 +1,10 @@
+# Lint configuration. errcheck with check-blank: a blank-assigned error is an unchecked error, not an exemption. An
+# error that is deliberately ignored is assigned to a named variable with the reason beside it.
+version: "2"
+
+linters:
+  default: standard        # errcheck, govet, ineffassign, staticcheck, unused
+  settings:
+    errcheck:
+      check-blank: true
+      check-type-assertions: true

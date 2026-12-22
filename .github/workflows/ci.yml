@@ -1,0 +1,72 @@
+# The checks of the open verifier: format, vet, build (native and WebAssembly), the tests with no network, a bounded
+# fuzz of each walk, known vulnerabilities, lint, and the browser build built twice to one hash.
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Format
+        run: |
+          unformatted=$(gofmt -l .)
+          [ -z "$unformatted" ] || { echo "::error::not gofmt'd:"; echo "$unformatted"; exit 1; }
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build
+        run: |
+          go build ./...
+          GOOS=js GOARCH=wasm go build ./...
+
+      # The modules go.sum pins are downloaded first; the tests then run with the module proxy off.
+      - name: Test
+        run: |
+          go mod download
+          GOPROXY=off go test -race -count=1 ./...
+
+      # A bounded fuzz of each walk: no crafted file panics, passes or hangs. The bound is a count of executions.
+      - name: Fuzz the walks
+        if: github.event_name != 'pull_request'
+        run: |
+          for f in FuzzStatement FuzzBundle FuzzCertificate; do go test ./open -run='^$' -fuzz="^${f}$" -fuzztime=200000x -fuzzminimizetime=0 || exit 1; done
+
+      - name: Vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 ./...
+
+      - name: Lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.11.4
+
+      # The browser build is reproducible: two builds of one commit give one file.
+      - name: Browser build, twice to one hash
+        run: |
+          a=$(bash wasm/build.sh --out "$RUNNER_TEMP/a.html" | awk '{print $2}')
+          b=$(bash wasm/build.sh --out "$RUNNER_TEMP/b.html" | awk '{print $2}')
+          echo "carboni-verify.html $a"
+          [ -n "$a" ] && [ "$a" = "$b" ] || { echo "::error::two builds of one commit differ: $a $b"; exit 1; }

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src {{CONNECT}}; img-src data:">
+<title>Carboni open verifier</title>
+<style>
+:root { --ink:#1b1f1d; --mute:#5f6863; --rule:#cfd6d2; --acc:#0f5c4a; --bg:#fff; --fail:#9b1c1c; --warn:#8a4b00; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e7ecea; --mute:#a3ada8; --rule:#3a423e; --acc:#6fc7ad; --bg:#141816; --fail:#f19a9a; --warn:#f0c27a; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+main { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
+h1 { font-size:22px; color:var(--acc); margin:0 0 4px; }
+.mute { color:var(--mute); } .mono { font-family:ui-monospace, Menlo, monospace; font-size:13px; overflow-wrap:anywhere; }
+fieldset { border:1px solid var(--rule); border-radius:6px; margin:14px 0; padding:10px 14px; }
+button { background:var(--acc); color:var(--bg); border:0; border-radius:5px; padding:8px 16px; font-size:15px; cursor:pointer; }
+button:disabled { opacity:.5; cursor:default; }
+table { border-collapse:collapse; width:100%; margin-top:10px; } td { border-top:1px solid var(--rule); padding:4px 6px; vertical-align:top; }
+.PASS { color:var(--acc); font-weight:600; } .FAIL { color:var(--fail); font-weight:600; } .PASS_ON_RECORD { color:var(--acc); font-weight:600; font-style:italic; } .UNVERIFIABLE, .UNDETERMINED { color:var(--warn); font-weight:600; } .INCOMPLETE { color:var(--fail); font-weight:600; }
+ul { padding-left:18px; }
+#print-head { display:none; }
+/* Text the file supplied reaches the page already escaped by the verifier (safetext), is set with textContent only,
+   and each cell, item and heading line is its own bidi isolate, so no direction override can leak into a verdict. */
+td, li, #head, #pinned, .section h3 { unicode-bidi: isolate; }
+.section h3 { font-size:15px; margin:12px 0 2px; }
+/* THE PRINTED RUN IS THE READER'S OWN (decision-log E312): the browser's Print turns the run into a report — its
+   instant, the trust root's hash, the mirrors read, every verdict line, the summary and the limits — headed as the
+   reader's own run. The evidence bundle has no registry PDF; this is not one. */
+@media print {
+  :root { --ink:#000; --mute:#333; --rule:#999; --acc:#0f5c4a; --bg:#fff; --fail:#9b1c1c; --warn:#8a4b00; }
+  body { font-size:11pt; }
+  main { max-width:none; padding:0; }
+  fieldset, #go, #print, #status, #intro, #title { display:none !important; }
+  #print-head { display:block; border-bottom:2px solid var(--acc); margin-bottom:10px; padding-bottom:6px; }
+  tr, li, .section { break-inside:avoid; }
+  .mono { font-size:9pt; }
+}
+</style>
+</head>
+<body>
+<main>
+<header id="print-head">
+<h1>Open verifier — your own run</h1>
+<p>This is your own run of the open verifier, printed from your browser. It is not a document the registry issued: it
+records what this verifier checked, against which trust root and mirrors, and when.</p>
+</header>
+<h1 id="title">Open verifier</h1>
+<p class="mute" id="intro">Checks a statement, an evidence bundle or a certificate from the file you hold, a public Hedera mirror and the trust root below. Nothing is sent to the registry. Build <span class="mono" id="build">{{BUILD}}</span>.</p>
+<fieldset>
+<legend>Trust root</legend>
+<p id="pinned" class="mono"></p>
+<label>Use another trust root file: <input type="file" id="rootfile" accept=".json,application/json"></label>
+</fieldset>
+<fieldset>
+<legend>Witness file (optional)</legend>
+<p class="mute">Without one, the check reads the mirror alone and says that no second source witnessed it. With your own
+Hedera account you can witness it: each topic's sequence number and running hash from a TopicInfoQuery, as the command
+line's <span class="mono">--witness</span> file. It is read here and sent nowhere.</p>
+<label><input type="file" id="witness" accept=".json,application/json"></label>
+</fieldset>
+<fieldset>
+<legend>File to check</legend>
+<label><input type="file" id="file" accept=".json,.pdf,application/json,application/pdf"></label>
+<p><button id="go" disabled>Check</button> <span id="status" class="mute"></span></p>
+</fieldset>
+<section id="result" hidden>
+<p><button id="print" type="button">Print this run</button></p>
+<p class="mono" id="head"></p>
+<table id="lines"></table>
+<div id="summary"></div>
+<h2>What this cannot prove</h2>
+<ul id="limits"></ul>
+</section>
+</main>
+<script>{{WASM_EXEC}}</script>
+<script>
+const PINNED = {{ROOT}};
+const WASM = "{{WASM_B64}}";
+let rootText = PINNED ? JSON.stringify(PINNED) : "";
+let witnessText = "";
+const $ = (id) => document.getElementById(id);
+function text(el, s) { el.textContent = s; return el; }
+$("pinned").textContent = PINNED ? "Pinned: " + PINNED.network + " · " + PINNED.issuer_did : "No root is pinned in this build: load the deployment's trust root file.";
+(async () => {
+  const go = new Go();
+  const bin = Uint8Array.from(atob(WASM), (c) => c.charCodeAt(0));
+  const { instance } = await WebAssembly.instantiate(bin, go.importObject);
+  go.run(instance);
+  $("go").disabled = false;
+})();
+$("print").addEventListener("click", () => window.print());
+$("rootfile").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) rootText = await f.text(); });
+$("witness").addEventListener("change", async (e) => { const f = e.target.files[0]; witnessText = f ? await f.text() : ""; });
+$("go").addEventListener("click", async () => {
+  const f = $("file").files[0];
+  if (!f) { text($("status"), "Choose a file first."); return; }
+  if (!rootText) { text($("status"), "Load a trust root first."); return; }
+  $("go").disabled = true; text($("status"), "Reading the mirror…");
+  const out = JSON.parse(await carboniVerify(rootText, new Uint8Array(await f.arrayBuffer()), "", witnessText));
+  $("go").disabled = false; text($("status"), (out.outcome || "FAIL") + " — exit " + out.exit + ", " + (out.on_record_lines || 0) + " line(s) on the registry's record");
+  $("result").hidden = false;
+  text($("head"), "Run at " + out.run_at + " UTC · build " + out.build + " · trust root " + out.trust_root_hash + " · network " + out.network + " · era custody " + out.era_custody + " · mirrors " + (out.mirrors || []).join(", ") + " · end witness " + (out.end_witness || "none") + " · input " + out.kind);
+  const t = $("lines"); t.replaceChildren();
+  for (const l of out.report.lines) {
+    const tr = document.createElement("tr");
+    const v = document.createElement("td"); v.className = l.verdict; v.textContent = l.verdict;
+    const s = document.createElement("td"); s.className = "mono"; s.textContent = l.step + (l.code ? " " + l.code : "");
+    const d = document.createElement("td"); d.textContent = l.text;
+    tr.append(v, s, d); t.append(tr);
+  }
+  const sm = $("summary"); sm.replaceChildren();
+  if ((out.report.unverified_statements || []).length) {
+    const h = document.createElement("h2"); h.textContent = "Unverified — the file's own statements, not checked against the ledger";
+    const ul = document.createElement("ul");
+    for (const n of out.report.unverified_statements) { const li = document.createElement("li"); li.textContent = n; ul.append(li); }
+    sm.append(h, ul);
+  }
+  if ((out.summary_sections || []).length) {
+    const h = document.createElement("h2"); h.textContent = "Summary";
+    const note = document.createElement("p"); note.className = "mute";
+    note.textContent = "The bundle's own signed members, restated; the verdicts above say which were held to the ledger.";
+    sm.append(h, note);
+    for (const sec of out.summary_sections) {
+      const d = document.createElement("div"); d.className = "section";
+      const t3 = document.createElement("h3"); t3.textContent = sec.title;
+      const list = document.createElement("ul");
+      for (const l of sec.lines || []) { const li = document.createElement("li"); li.textContent = l; list.append(li); }
+      d.append(t3, list); sm.append(d);
+    }
+  }
+  const ul = $("limits"); ul.replaceChildren();
+  for (const l of out.limits) { const li = document.createElement("li"); li.textContent = l; ul.append(li); }
+});
+</script>
+</body>
+</html>
